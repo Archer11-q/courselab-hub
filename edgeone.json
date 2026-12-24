@@ -1,0 +1,14 @@
+{
+  "name": "courselab-hub",
+  "installCommand": "npm --prefix frontend install",
+  "buildCommand": "npm --prefix frontend run build",
+  "outputDirectory": "frontend/dist",
+  "nodeVersion": "22.11.0",
+  "rewrites": [
+    { "source": "/login", "destination": "/index.html" },
+    { "source": "/courses", "destination": "/index.html" },
+    { "source": "/labs", "destination": "/index.html" },
+    { "source": "/snippets", "destination": "/index.html" },
+    { "source": "/architecture", "destination": "/index.html" }
+  ]
+}

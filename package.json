@@ -1,0 +1,16 @@
+{
+  "name": "courselab-hub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "智课协作 · 智能课程与实验项目协作平台（Vue 3 + React 19 跨框架微组件 + TypeScript + SQLite）",
+  "scripts": {
+    "dev:backend": "pnpm --dir backend dev",
+    "dev:frontend": "pnpm --dir frontend dev",
+    "build": "pnpm --dir backend build && pnpm --dir frontend build",
+    "build:frontend": "pnpm --dir frontend build",
+    "build:backend": "pnpm --dir backend build",
+    "test": "pnpm --dir frontend test && pnpm --dir backend test",
+    "test:coverage": "pnpm --dir frontend test:coverage",
+    "typecheck": "pnpm --dir frontend typecheck && pnpm --dir backend typecheck"
+  }
+}

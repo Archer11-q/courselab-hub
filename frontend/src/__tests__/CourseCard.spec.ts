@@ -17,13 +17,17 @@ const sampleCourse: Course = {
 }
 
 describe('CourseCard.vue', () => {
-  it('renders course metadata and emits select on button click', async () => {
-    const wrapper = mount(CourseCard, { props: { course: sampleCourse } })
+  it('renders course metadata, emits select, and conditionally emits delete when canDelete is true', async () => {
+    const wrapper = mount(CourseCard, { props: { course: sampleCourse, canDelete: true } })
     expect(wrapper.text()).toContain('SE3306')
     expect(wrapper.text()).toContain('Web前端框架技术与设计')
     expect(wrapper.text()).toContain('75%')
 
-    await wrapper.find('button').trigger('click')
+    await wrapper.find('[data-testid="delete-course-btn"]').trigger('click')
+    expect(wrapper.emitted('delete')?.[0]).toEqual([sampleCourse])
+
+    const buttons = wrapper.findAll('button')
+    await buttons[buttons.length - 1].trigger('click')
     expect(wrapper.emitted('select')?.[0]).toEqual([sampleCourse])
   })
 })

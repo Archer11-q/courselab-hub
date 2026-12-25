@@ -38,6 +38,16 @@ export const ReactKanbanBoard: React.FC<ReactKanbanBoardProps> = ({
   onGradeLab,
 }) => {
   const [priorityFilter, setPriorityFilter] = useState<'all' | LabPriority>('all')
+  const [gradeInputs, setGradeInputs] = useState<Record<number, string>>({})
+
+  const handleGradeSubmit = (lab: LabTask) => {
+    if (!onGradeLab) return
+    const raw = gradeInputs[lab.id] ?? String(lab.score ?? 95)
+    const parsed = Number(raw)
+    if (!Number.isFinite(parsed) || parsed < 0 || parsed > 100) return
+    crossFrameworkBus.recordEvent('React -> Vue', 'kanban:grade', `${lab.title} 评分 ${parsed} 分`)
+    onGradeLab(lab.id, parsed)
+  }
 
   const filteredLabs = useMemo(() => {
     if (priorityFilter === 'all') return labs
@@ -150,13 +160,26 @@ export const ReactKanbanBoard: React.FC<ReactKanbanBoardProps> = ({
                             </button>
                           )}
                           {canGrade && lab.status === 'review' && onGradeLab && (
-                            <button
-                              type="button"
-                              onClick={() => onGradeLab(lab.id, 95)}
-                              className="rounded-md bg-emerald-50 px-2.5 py-1 text-[11px] font-medium text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-950/70 dark:text-emerald-300"
-                            >
-                              快速验收(95分)
-                            </button>
+                            <div className="flex w-full items-center gap-1.5 pt-1">
+                              <input
+                                type="number"
+                                min={0}
+                                max={100}
+                                aria-label={`评分-${lab.id}`}
+                                value={gradeInputs[lab.id] ?? String(lab.score ?? 95)}
+                                onChange={(e) =>
+                                  setGradeInputs((prev) => ({ ...prev, [lab.id]: e.target.value }))
+                                }
+                                className="w-16 rounded-md border border-emerald-300 bg-white px-2 py-0.5 text-[11px] font-medium text-slate-800 outline-none focus:border-emerald-500 dark:border-emerald-800 dark:bg-slate-900 dark:text-slate-100"
+                              />
+                              <button
+                                type="button"
+                                onClick={() => handleGradeSubmit(lab)}
+                                className="rounded-md bg-emerald-600 px-2.5 py-1 text-[11px] font-medium text-white hover:bg-emerald-700"
+                              >
+                                验收评分
+                              </button>
+                            </div>
                           )}
                         </div>
                       </div>

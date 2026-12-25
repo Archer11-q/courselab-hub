@@ -35,5 +35,10 @@ describe('LabSubmitModal.vue', () => {
     const emitted = wrapper.emitted('submit')
     expect(emitted).toHaveLength(1)
     expect(emitted?.[0]?.[0]).toMatchObject({ labId: 10, repoUrl: 'https://github.com/Archer11-q/lab6' })
+
+    // 验证点击遮罩层与 ESC 键均可关闭弹窗
+    await wrapper.find('[data-testid="modal-backdrop"]').trigger('click')
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+    expect(wrapper.emitted('close')).toHaveLength(2)
   })
 })

@@ -1,7 +1,7 @@
 # 智课协作（CourseLab Hub）项目演示分镜与解说词（约 2 分钟）
 
 - **演示视频文件**：`demo/courselab-hub-demo.webm`（1280×720 HD，114 秒 ≈ 2 分钟）
-- **线上体验地址**：`https://courselab-hub-phfwdxht.edgeone.run?eo_token=cd93c7b04fa3fc0ea14d203d961c1a52&eo_time=1798157285`
+- **线上体验地址**：`https://archer11-q.github.io/courselab-hub/`
 
 | 时间段 | 画面模块 | 核心演示操作 | 对应评审点 |
 |---|---|---|---|

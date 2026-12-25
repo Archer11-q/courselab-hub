@@ -3,10 +3,12 @@ import type { Course } from '../types'
 
 defineProps<{
   course: Course
+  canDelete?: boolean
 }>()
 
 const emit = defineEmits<{
   (e: 'select', course: Course): void
+  (e: 'delete', course: Course): void
 }>()
 </script>
 
@@ -22,7 +24,18 @@ const emit = defineEmits<{
         >
           {{ course.code }}
         </span>
-        <span class="text-xs text-slate-500 dark:text-slate-400">{{ course.credits }} 学分</span>
+        <div class="flex items-center gap-2">
+          <span class="text-xs text-slate-500 dark:text-slate-400">{{ course.credits }} 学分</span>
+          <button
+            v-if="canDelete"
+            type="button"
+            data-testid="delete-course-btn"
+            class="rounded-md px-2 py-0.5 text-[11px] font-medium text-rose-600 transition-colors hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/50"
+            @click="emit('delete', course)"
+          >
+            删除
+          </button>
+        </div>
       </div>
 
       <h3 class="mt-3 text-base font-bold text-slate-900 group-hover:text-indigo-600 dark:text-white dark:group-hover:text-indigo-400">

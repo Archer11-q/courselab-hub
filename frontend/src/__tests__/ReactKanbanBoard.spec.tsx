@@ -39,9 +39,10 @@ const mockLabs: LabTask[] = [
 ]
 
 describe('ReactKanbanBoard.tsx', () => {
-  it('filters by priority and triggers status advance & submit callbacks', () => {
+  it('filters by priority, supports custom grading, and triggers status advance & submit callbacks', () => {
     const onStatusChange = vi.fn()
     const onOpenSubmit = vi.fn()
+    const onGradeLab = vi.fn()
 
     render(
       <ReactKanbanBoard
@@ -49,11 +50,17 @@ describe('ReactKanbanBoard.tsx', () => {
         canGrade={true}
         onStatusChange={onStatusChange}
         onOpenSubmit={onOpenSubmit}
+        onGradeLab={onGradeLab}
       />,
     )
 
     expect(screen.getByText('实验五：Vitest 测试')).toBeInTheDocument()
     expect(screen.getByText('实验六：性能优化')).toBeInTheDocument()
+
+    // 验证教师/助教自定义 0-100 评分
+    fireEvent.change(screen.getByLabelText('评分-2'), { target: { value: '88' } })
+    fireEvent.click(screen.getByRole('button', { name: '验收评分' }))
+    expect(onGradeLab).toHaveBeenCalledWith(2, 88)
 
     fireEvent.click(screen.getByRole('button', { name: '高优先级' }))
     expect(screen.getByText('实验五：Vitest 测试')).toBeInTheDocument()

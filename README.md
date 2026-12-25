@@ -13,7 +13,7 @@
    - **Web Component 标准封装（`registerReactWebComponent.ts`）**：将 `ReactStatusBadge` 封装为 `<react-status-badge>` 自定义元素，采用 Shadow DOM 样式隔离与 `CustomEvent({ composed: true })` 跨框架事件派发。
    - **跨框架架构观测台（`/architecture`）**：实时可视化展示 `Vue -> React`、`React -> Vue`、`WebComponent` 事件流。
 3. **测试与安全工程化**
-   - 前端 11 个核心组件全部编写 Vitest 单元测试（组件测试率 **100%**，v8 总体行覆盖率 **81.18%**）；后端 5 项 API/SQLite 集成测试全部通过。
+   - 前端 11 个核心组件全部编写 Vitest 单元测试（组件测试率 **100%**，v8 总体行覆盖率 **82.49%**）；后端 5 项 API/SQLite 集成测试全部通过。
    - 路由守卫 + Bearer Token 中间件 + 角色按钮级三层鉴权；实验提交预览采用 DOMPurify 白名单净化防御 XSS。
 
 ## 二、快速启动
@@ -39,8 +39,7 @@ npm --prefix frontend run test:coverage
 ## 三、在线部署与交付文件
 
 - **在线部署地址（GitHub Pages · 永久有效）**：https://archer11-q.github.io/courselab-hub/
-  > 说明：仓库已内置 `.github/workflows/deploy-pages.yml` 自动部署工作流，开启 GitHub Pages（Source 选择 GitHub Actions）后即可长期公开访问；本地与 Docker 运行时直连 Express + SQLite 后端，GitHub Pages 静态部署模式自动启用本地持久化数据层。
-- **腾讯云 EdgeOne Pages 体验节点**：https://courselab-hub-phfwdxht.edgeone.run?eo_token=cd93c7b04fa3fc0ea14d203d961c1a52&eo_time=1798157285（含 Node Cloud Functions，默认预览令牌有效 3 小时，可在控制台点击 Preview 刷新）
+  > 说明：仓库内置 `.github/workflows/deploy-pages.yml` 自动部署工作流，开启 GitHub Pages（Source 选择 GitHub Actions）即可长期公开访问；本地与 Docker 运行时直连 Express + SQLite 后端，GitHub Pages 静态部署模式自动启用本地持久化数据层（与后端保持一致的 401/403 权限与参数校验规则）。
 - **课程设计文档**：`docs/课程设计文档.docx`（及 `docs/课程设计文档.md`）
 - **项目演示视频**：`demo/courselab-hub-demo.webm`（1280×720 HD，114 秒，附 `demo/demo-script.md`）
 - **容器化部署**：根目录提供 `Dockerfile`，支持一键构建全栈镜像。

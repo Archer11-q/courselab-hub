@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
+import { useAuthStore } from '../stores/auth'
 import { useWorkspaceStore } from '../stores/workspace'
 import { useUiStore } from '../stores/ui'
 import CourseCard from '../components/CourseCard.vue'
 import type { Course } from '../types'
 
+const auth = useAuthStore()
 const workspace = useWorkspaceStore()
 const ui = useUiStore()
 const router = useRouter()
@@ -23,6 +25,18 @@ const form = ref({
 
 function handleSelectCourse(course: Course): void {
   router.push({ path: '/labs', query: { courseId: String(course.id) } })
+}
+
+async function handleDeleteCourse(course: Course): Promise<void> {
+  if (!window.confirm(`确认删除课程「${course.code} ${course.name}」及其关联实验与代码片段？`)) {
+    return
+  }
+  try {
+    await workspace.deleteCourse(course.id)
+    ui.pushToast(`已删除课程 ${course.code} ${course.name}`, 'info')
+  } catch (err) {
+    ui.pushToast(err instanceof Error ? err.message : '删除课程失败', 'error')
+  }
 }
 
 async function handleCreate(): Promise<void> {
@@ -113,7 +127,9 @@ async function handleCreate(): Promise<void> {
         v-for="course in workspace.courses"
         :key="course.id"
         :course="course"
+        :can-delete="auth.canGrade"
         @select="handleSelectCourse"
+        @delete="handleDeleteCourse"
       />
     </div>
   </div>

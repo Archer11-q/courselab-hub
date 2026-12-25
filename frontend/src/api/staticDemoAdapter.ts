@@ -184,6 +184,22 @@ export const staticDemoAdapter: AxiosAdapter = async (config) => {
     return makeResponse(config, { course: { ...created, progress: 0 } }, 201)
   }
 
+  const courseDeleteMatch = path.match(/^\/courses\/(\d+)$/)
+  if (courseDeleteMatch && method === 'DELETE') {
+    if (user.role !== ('teacher' as UserRole) && user.role !== ('ta' as UserRole)) {
+      return makeError(config, 403, '权限不足：仅教师或助教可删除课程')
+    }
+    const id = Number(courseDeleteMatch[1])
+    const existing = state.courses.find((c) => c.id === id)
+    if (!existing) return makeError(config, 404, '课程不存在')
+    state.courses = state.courses.filter((c) => c.id !== id)
+    state.labs = state.labs.filter((l) => l.courseId !== id)
+    state.snippets = state.snippets.filter((s) => s.courseId !== id)
+    pushActivity(state, user.displayName, '移除了课程', existing.name)
+    saveState(state)
+    return makeResponse(config, { deleted: true, id })
+  }
+
   if (path === '/labs' && method === 'GET') {
     const labs: LabTask[] = state.labs.map((l) => {
       const c = state.courses.find((item) => item.id === l.courseId)
@@ -218,6 +234,10 @@ export const staticDemoAdapter: AxiosAdapter = async (config) => {
 
   const labStatusMatch = path.match(/^\/labs\/(\d+)\/status$/)
   if (labStatusMatch && method === 'PATCH') {
+    const validStatuses: LabStatus[] = ['todo', 'in_progress', 'review', 'done']
+    if (!validStatuses.includes(body.status as LabStatus)) {
+      return makeError(config, 400, '无效的目标状态')
+    }
     const lab = state.labs.find((l) => l.id === Number(labStatusMatch[1]))
     if (!lab) return makeError(config, 404, '实验任务不存在')
     lab.status = body.status as LabStatus
@@ -245,9 +265,13 @@ export const staticDemoAdapter: AxiosAdapter = async (config) => {
     if (user.role !== ('teacher' as UserRole) && user.role !== ('ta' as UserRole)) {
       return makeError(config, 403, '权限不足：仅教师或助教可评分')
     }
+    const score = Number(body.score)
+    if (!Number.isFinite(score) || score < 0 || score > 100) {
+      return makeError(config, 400, '请输入 0-100 之间的有效评分')
+    }
     const lab = state.labs.find((l) => l.id === Number(labGradeMatch[1]))
     if (!lab) return makeError(config, 404, '实验任务不存在')
-    lab.score = Number(body.score)
+    lab.score = score
     lab.status = 'done'
     pushActivity(state, user.displayName, `批改评分（${lab.score} 分）`, lab.title)
     saveState(state)

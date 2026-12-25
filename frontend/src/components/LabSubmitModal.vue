@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import DOMPurify from 'dompurify'
 import type { LabTask } from '../types'
 
@@ -15,6 +15,20 @@ const emit = defineEmits<{
 
 const repoUrl = ref('')
 const submissionNotes = ref('')
+
+function handleKeydown(e: KeyboardEvent): void {
+  if (e.key === 'Escape' && props.visible) {
+    emit('close')
+  }
+}
+
+onMounted(() => {
+  window.addEventListener('keydown', handleKeydown)
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', handleKeydown)
+})
 
 watch(
   () => props.lab,
@@ -51,9 +65,11 @@ function handleSubmit(): void {
 <template>
   <div
     v-if="visible && lab"
+    data-testid="modal-backdrop"
     class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs"
     role="dialog"
     aria-modal="true"
+    @click.self="emit('close')"
   >
     <div class="w-full max-w-xl rounded-2xl border border-slate-200 bg-white p-6 shadow-xl dark:border-slate-800 dark:bg-slate-900">
       <div class="flex items-start justify-between gap-4">
@@ -80,6 +96,7 @@ function handleSubmit(): void {
           <input
             v-model="repoUrl"
             type="url"
+            required
             placeholder="https://github.com/your-name/repo"
             class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-950"
           />

@@ -42,6 +42,11 @@ export const useWorkspaceStore = defineStore('workspace', () => {
     return data.course
   }
 
+  async function deleteCourse(courseId: number): Promise<void> {
+    await apiClient.delete(`/courses/${courseId}`)
+    await refreshAll()
+  }
+
   async function createLab(payload: {
     courseId: number
     title: string
@@ -95,6 +100,7 @@ export const useWorkspaceStore = defineStore('workspace', () => {
     loading,
     refreshAll,
     createCourse,
+    deleteCourse,
     createLab,
     updateLabStatus,
     submitLab,

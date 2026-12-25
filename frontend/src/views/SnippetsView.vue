@@ -28,7 +28,7 @@ async function handleCreate(payload: {
 }): Promise<void> {
   try {
     await workspace.createSnippet(payload)
-    ui.pushToast('代码片段已持久化到 SQLite 数据库', 'success')
+    ui.pushToast('代码片段已发布', 'success')
   } catch (err) {
     ui.pushToast(err instanceof Error ? err.message : '发布失败', 'error')
   }

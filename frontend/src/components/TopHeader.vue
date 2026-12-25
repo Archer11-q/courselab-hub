@@ -28,9 +28,6 @@ const ROLE_LABELS: Record<string, string> = {
   >
     <div class="flex items-center gap-3">
       <h1 class="text-lg font-bold tracking-tight text-slate-900 dark:text-white">{{ title }}</h1>
-      <span class="hidden rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 sm:inline-flex dark:bg-emerald-950/60 dark:text-emerald-300">
-        SQLite 持久化已连接
-      </span>
     </div>
 
     <div class="flex items-center gap-2.5">

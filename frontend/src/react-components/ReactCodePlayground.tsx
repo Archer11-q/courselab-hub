@@ -177,7 +177,7 @@ export const ReactCodePlayground: React.FC<ReactCodePlaygroundProps> = ({
               type="submit"
               className="rounded-lg bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-700"
             >
-              发布并持久化到 SQLite
+              发布代码片段
             </button>
           </div>
         </form>

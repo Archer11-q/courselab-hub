@@ -45,7 +45,7 @@ const analyticsProps = computed(() => ({
       <StatCard
         label="已完成实验 / 总数"
         :value="`${workspace.analytics?.completedLabs ?? 0} / ${workspace.analytics?.totalLabs ?? 0}`"
-        hint="SQLite 实时聚合统计"
+        hint="实时进度汇总"
         accent="emerald"
       />
       <StatCard
@@ -124,7 +124,7 @@ const analyticsProps = computed(() => ({
       <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900 lg:col-span-5">
         <div class="mb-4 flex items-center justify-between">
           <h3 class="text-sm font-bold text-slate-900 dark:text-white">团队最近协作动态</h3>
-          <span class="text-[11px] text-slate-400">SQLite Activity Log</span>
+          <span class="text-[11px] text-slate-400">实时动态</span>
         </div>
 
         <ul class="space-y-3">

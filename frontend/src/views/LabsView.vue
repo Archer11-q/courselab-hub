@@ -42,7 +42,7 @@ const visibleLabs = computed(() => {
 async function handleStatusChange(labId: number, status: LabStatus): Promise<void> {
   try {
     await workspace.updateLabStatus(labId, status)
-    ui.pushToast(`实验状态已同步更新至 SQLite（${status}）`, 'success')
+    ui.pushToast(`实验状态已更新（${status}）`, 'success')
   } catch (err) {
     ui.pushToast(err instanceof Error ? err.message : '更新状态失败', 'error')
   }

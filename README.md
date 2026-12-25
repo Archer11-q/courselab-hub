@@ -38,8 +38,9 @@ npm --prefix frontend run test:coverage
 
 ## 三、在线部署与交付文件
 
-- **在线部署地址（腾讯云 EdgeOne Pages）**：https://courselab-hub-phfwdxht.edgeone.run?eo_token=cd93c7b04fa3fc0ea14d203d961c1a52&eo_time=1798157285
-  > 说明：EdgeOne Pages 默认域名带时效性访问令牌（`eo_token`），须整串打开；若超过 3 小时会话有效期，可在 EdgeOne 控制台点击 Preview 刷新链接，或使用本地/Docker 方式运行。
+- **在线部署地址（GitHub Pages · 永久有效）**：https://archer11-q.github.io/courselab-hub/
+  > 说明：仓库已内置 `.github/workflows/deploy-pages.yml` 自动部署工作流，开启 GitHub Pages（Source 选择 GitHub Actions）后即可长期公开访问；本地与 Docker 运行时直连 Express + SQLite 后端，GitHub Pages 静态部署模式自动启用本地持久化数据层。
+- **腾讯云 EdgeOne Pages 体验节点**：https://courselab-hub-phfwdxht.edgeone.run?eo_token=cd93c7b04fa3fc0ea14d203d961c1a52&eo_time=1798157285（含 Node Cloud Functions，默认预览令牌有效 3 小时，可在控制台点击 Preview 刷新）
 - **课程设计文档**：`docs/课程设计文档.docx`（及 `docs/课程设计文档.md`）
 - **项目演示视频**：`demo/courselab-hub-demo.webm`（1280×720 HD，114 秒，附 `demo/demo-script.md`）
 - **容器化部署**：根目录提供 `Dockerfile`，支持一键构建全栈镜像。

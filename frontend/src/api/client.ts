@@ -1,4 +1,5 @@
 import axios from 'axios'
+import { staticDemoAdapter } from './staticDemoAdapter'
 
 const TOKEN_KEY = 'courselab_hub_token'
 
@@ -17,6 +18,7 @@ export function setStoredToken(token: string | null): void {
 export const apiClient = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL || '/api',
   timeout: 12000,
+  ...(import.meta.env.VITE_STATIC_DEMO === 'true' ? { adapter: staticDemoAdapter } : {}),
 })
 
 apiClient.interceptors.request.use((config) => {

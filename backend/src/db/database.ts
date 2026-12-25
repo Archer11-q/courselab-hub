@@ -94,7 +94,7 @@ function seedIfEmpty(db: DatabaseSync): void {
     INSERT INTO users (username, password, display_name, student_id, role, avatar_color)
     VALUES (?, ?, ?, ?, ?, ?)
   `)
-  insertUser.run('student', '123456', '【待补充：学生姓名】', '【待补充：学号】', 'student', '#4f46e5')
+  insertUser.run('student', '123456', '张晨曦（学生）', '20230101', 'student', '#4f46e5')
   insertUser.run('ta', '123456', '林致远（课程助教）', 'TA-2026-01', 'ta', '#0891b2')
   insertUser.run('teacher', '123456', '陈明远（任课教师）', 'T-10086', 'teacher', '#7c3aed')
 
@@ -303,7 +303,7 @@ export function mountReactMicroComponent<P extends object>(
     unmount: () => root.unmount(),
   }
 }`,
-    '【待补充：学生姓名】',
+    '张晨曦（学生）',
     18,
   )
 
@@ -357,7 +357,7 @@ export function sanitizeMarkdownHtml(rawHtml: string): string {
     ALLOWED_ATTR: ['href', 'target', 'rel'],
   })
 }`,
-    '【待补充：学生姓名】',
+    '张晨曦（学生）',
     9,
   )
 
@@ -365,8 +365,8 @@ export function sanitizeMarkdownHtml(rawHtml: string): string {
     INSERT INTO activities (actor_name, action, target_title)
     VALUES (?, ?, ?)
   `)
-  insertActivity.run('【待补充：学生姓名】', '提交了实验报告', '实验六：前端工程化体验（性能 / 安全 / 鉴权）')
+  insertActivity.run('张晨曦（学生）', '提交了实验报告', '实验六：前端工程化体验（性能 / 安全 / 鉴权）')
   insertActivity.run('林致远（课程助教）', '发布了代码范例', 'React 19 useSyncExternalStore 订阅跨框架状态')
   insertActivity.run('陈明远（任课教师）', '更新了实验截止日期', '期末课程设计：跨框架微组件协作平台')
-  insertActivity.run('【待补充：学生姓名】', '完成了实验验收', '实验五：TypeScript 严格类型与 Vitest 组件测试')
+  insertActivity.run('张晨曦（学生）', '完成了实验验收', '实验五：TypeScript 严格类型与 Vitest 组件测试')
 }

@@ -8,7 +8,7 @@ function createInitialState() {
     nextSnippetId: 5,
     nextActivityId: 5,
     users: [
-      { id: 1, username: 'student', password: '123456', displayName: '【待补充：学生姓名】', studentId: '【待补充：学号】', role: 'student', avatarColor: '#4f46e5' },
+      { id: 1, username: 'student', password: '123456', displayName: '张晨曦（学生）', studentId: '20230101', role: 'student', avatarColor: '#4f46e5' },
       { id: 2, username: 'ta', password: '123456', displayName: '林致远（课程助教）', studentId: 'TA-2026-01', role: 'ta', avatarColor: '#0891b2' },
       { id: 3, username: 'teacher', password: '123456', displayName: '陈明远（任课教师）', studentId: 'T-10086', role: 'teacher', avatarColor: '#7c3aed' },
     ],
@@ -31,16 +31,16 @@ function createInitialState() {
       { id: 10, courseId: 4, title: '实验二：XSS 攻击复现与 DOMPurify 净化防御', description: '构建富文本输入场景，对比原始 HTML 注入与 DOMPurify 白名单净化后的 DOM 结构差异。', status: 'todo', priority: 'low', dueDate: '2027-01-12', score: null, maxScore: 100, repoUrl: '', submissionNotes: '', submittedAt: null, updatedAt: '2026-12-22' },
     ],
     snippets: [
-      { id: 1, courseId: 1, title: 'Vue 3 挂载 React 19 微组件桥接核心代码', language: 'typescript', tags: ['Vue 3', 'React 19', '跨框架桥接'], code: "import { createElement } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nexport function mountReactMicroComponent(container, Component, props) {\n  const root = createRoot(container)\n  root.render(createElement(Component, props))\n  return { update: (p) => root.render(createElement(Component, p)), unmount: () => root.unmount() }\n}", authorName: '【待补充：学生姓名】', likes: 18, createdAt: '2026-12-10' },
+      { id: 1, courseId: 1, title: 'Vue 3 挂载 React 19 微组件桥接核心代码', language: 'typescript', tags: ['Vue 3', 'React 19', '跨框架桥接'], code: "import { createElement } from 'react'\nimport { createRoot } from 'react-dom/client'\n\nexport function mountReactMicroComponent(container, Component, props) {\n  const root = createRoot(container)\n  root.render(createElement(Component, props))\n  return { update: (p) => root.render(createElement(Component, p)), unmount: () => root.unmount() }\n}", authorName: '张晨曦（学生）', likes: 18, createdAt: '2026-12-10' },
       { id: 2, courseId: 1, title: 'React 19 useSyncExternalStore 订阅跨框架状态', language: 'tsx', tags: ['React 19', 'Hooks', '状态同步'], code: "import { useSyncExternalStore } from 'react'\nimport { crossFrameworkBus } from '../bridge/crossFrameworkBus'\n\nexport function useCrossFrameworkTheme() {\n  return useSyncExternalStore(crossFrameworkBus.subscribe, () => crossFrameworkBus.getSnapshot().theme)\n}", authorName: '林致远（课程助教）', likes: 14, createdAt: '2026-12-12' },
       { id: 3, courseId: 3, title: 'SQLite 外键约束与实验进度聚合查询', language: 'sql', tags: ['SQLite', 'GROUP BY', '聚合统计'], code: "SELECT c.code, c.name, COUNT(l.id) AS total_labs,\n  SUM(CASE WHEN l.status = 'done' THEN 1 ELSE 0 END) AS done_labs\nFROM courses c LEFT JOIN labs l ON l.course_id = c.id\nGROUP BY c.id;", authorName: '王静怡', likes: 11, createdAt: '2026-12-15' },
-      { id: 4, courseId: 4, title: 'DOMPurify 富文本安全净化封装', language: 'typescript', tags: ['XSS 防护', 'DOMPurify', 'Web 安全'], code: "import DOMPurify from 'dompurify'\nexport const sanitize = (html) => DOMPurify.sanitize(html, { ALLOWED_TAGS: ['strong', 'code', 'br'] })", authorName: '【待补充：学生姓名】', likes: 9, createdAt: '2026-12-18' },
+      { id: 4, courseId: 4, title: 'DOMPurify 富文本安全净化封装', language: 'typescript', tags: ['XSS 防护', 'DOMPurify', 'Web 安全'], code: "import DOMPurify from 'dompurify'\nexport const sanitize = (html) => DOMPurify.sanitize(html, { ALLOWED_TAGS: ['strong', 'code', 'br'] })", authorName: '张晨曦（学生）', likes: 9, createdAt: '2026-12-18' },
     ],
     activities: [
-      { id: 4, actorName: '【待补充：学生姓名】', action: '完成了实验验收', targetTitle: '实验五：TypeScript 严格类型与 Vitest 组件测试', createdAt: '2026-12-09 19:30:00' },
+      { id: 4, actorName: '张晨曦（学生）', action: '完成了实验验收', targetTitle: '实验五：TypeScript 严格类型与 Vitest 组件测试', createdAt: '2026-12-09 19:30:00' },
       { id: 3, actorName: '陈明远（任课教师）', action: '更新了实验截止日期', targetTitle: '期末课程设计：跨框架微组件协作平台', createdAt: '2026-12-15 10:00:00' },
       { id: 2, actorName: '林致远（课程助教）', action: '发布了代码范例', targetTitle: 'React 19 useSyncExternalStore 订阅跨框架状态', createdAt: '2026-12-16 14:20:00' },
-      { id: 1, actorName: '【待补充：学生姓名】', action: '提交了实验报告', targetTitle: '实验六：前端工程化体验（性能 / 安全 / 鉴权）', createdAt: '2026-12-18 16:40:00' },
+      { id: 1, actorName: '张晨曦（学生）', action: '提交了实验报告', targetTitle: '实验六：前端工程化体验（性能 / 安全 / 鉴权）', createdAt: '2026-12-18 16:40:00' },
     ],
   }
 }
